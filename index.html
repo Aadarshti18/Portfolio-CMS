@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio CMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo"><i class="fas fa-code"></i> Portfolio CMS</h1>
+            <div class="nav-links" id="navLinks">
+                <a href="#home"><i class="fas fa-home"></i> Home</a>
+                <a href="#about"><i class="fas fa-user"></i> About</a>
+                <a href="#projects"><i class="fas fa-project-diagram"></i> Projects</a>
+                <a href="#skills"><i class="fas fa-lightbulb"></i> Skills</a>
+                <a href="#blog"><i class="fas fa-blog"></i> Blog</a>
+                <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+                <button id="loginBtn" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button id="logoutBtn" class="btn-secondary" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="authTitle">Login</h2>
+            <form id="authForm">
+                <input type="text" id="authName" placeholder="Name" style="display:none;">
+                <input type="email" id="authEmail" placeholder="Email" required>
+                <input type="password" id="authPassword" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Submit</button>
+            </form>
+            <p class="auth-switch">
+                <span id="authSwitchText">Don't have an account?</span>
+                <a href="#" id="authSwitchLink">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-image">
+                <img id="heroProfilePic" src="https://via.placeholder.com/300" alt="Profile">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Available for Work</span>
+                </div>
+            </div>
+            <h1 class="hero-title">Hi, I'm <span id="userName">Your Name</span></h1>
+            <p class="hero-subtitle" id="userTitle">Full Stack Developer & Designer</p>
+            <p id="userBio" class="hero-bio">Crafting beautiful digital experiences with code</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn-primary"><i class="fas fa-briefcase"></i> View My Work</a>
+                <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Get In Touch</a>
+            </div>
+            <div class="social-links" id="socialLinks">
+                <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="hero-decoration">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Get To Know More</span>
+                <h2>About Me</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img id="aboutImage" src="https://via.placeholder.com/400" alt="About Me">
+                    <div class="experience-badge">
+                        <h3 id="experienceYears">3+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <p id="aboutDescription">I'm a passionate full-stack developer with expertise in building modern web applications. I love turning complex problems into simple, beautiful and intuitive designs.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h3 id="projectCount">0</h3>
+                            <p>Projects Completed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 id="skillCount">0</h3>
+                            <p>Skills Mastered</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 id="blogCount">0</h3>
+                            <p>Blog Posts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard (Only visible when logged in) -->
+    <section id="dashboard" class="dashboard" style="display:none;">
+        <div class="container">
+            <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="profile"><i class="fas fa-user"></i> Profile</button>
+                <button class="tab-btn" data-tab="manage-projects"><i class="fas fa-project-diagram"></i> Projects</button>
+                <button class="tab-btn" data-tab="manage-skills"><i class="fas fa-lightbulb"></i> Skills</button>
+                <button class="tab-btn" data-tab="manage-blogs"><i class="fas fa-blog"></i> Blogs</button>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profile-tab" class="tab-content active">
+                <h3>Update Profile</h3>
+                <form id="profileForm" class="enhanced-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="profileName" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-briefcase"></i> Job Title</label>
+                            <input type="text" id="profileTitle" placeholder="Full Stack Developer">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-image"></i> Profile Image URL</label>
+                        <input type="url" id="profileImage" placeholder="https://example.com/profile.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-info-circle"></i> Bio/Tagline</label>
+                        <textarea id="profileBio" placeholder="Tell us about yourself..." rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-align-left"></i> About Me (Detailed)</label>
+                        <textarea id="profileAbout" placeholder="Your detailed description..." rows="5"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Years of Experience</label>
+                            <input type="number" id="profileExperience" placeholder="3">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Contact Email</label>
+                            <input type="email" id="profileEmail" placeholder="john@example.com">
+                        </div>
+                    </div>
+                    <h4>Social Media Links</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fab fa-github"></i> GitHub</label>
+                            <input type="url" id="profileGithub" placeholder="https://github.com/username">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fab fa-linkedin"></i> LinkedIn</label>
+                            <input type="url" id="profileLinkedin" placeholder="https://linkedin.com/in/username">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fab fa-twitter"></i> Twitter</label>
+                            <input type="url" id="profileTwitter" placeholder="https://twitter.com/username">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-globe"></i> Website</label>
+                            <input type="url" id="profileWebsite" placeholder="https://yourwebsite.com">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Update Profile</button>
+                </form>
+            </div>
+
+            <!-- Manage Projects Tab -->
+            <div id="manage-projects-tab" class="tab-content">
+                <h3>Add New Project</h3>
+                <form id="projectForm" class="enhanced-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-heading"></i> Project Title</label>
+                        <input type="text" id="projectTitle" placeholder="E-Commerce Platform" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-align-left"></i> Short Description</label>
+                        <textarea id="projectDesc" placeholder="Brief overview of the project..." rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-paragraph"></i> Detailed Description</label>
+                        <textarea id="projectDetailedDesc" placeholder="Comprehensive project details, features, challenges overcome..." rows="6"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-image"></i> Main Image URL</label>
+                            <input type="url" id="projectImage" placeholder="https://example.com/project.jpg">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-images"></i> Gallery Images (comma-separated URLs)</label>
+                            <input type="text" id="projectGallery" placeholder="url1, url2, url3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-code"></i> Technologies Used (comma-separated)</label>
+                        <input type="text" id="projectTech" placeholder="React, Node.js, MongoDB, Tailwind">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-link"></i> Live Demo URL</label>
+                            <input type="url" id="projectLive" placeholder="https://demo.example.com">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fab fa-github"></i> GitHub Repository</label>
+                            <input type="url" id="projectGithub" placeholder="https://github.com/user/repo">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Category</label>
+                            <select id="projectCategory">
+                                <option value="">Select Category</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Mobile App">Mobile App</option>
+                                <option value="UI/UX Design">UI/UX Design</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-star"></i> Featured Project</label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="projectFeatured">
+                                <span>Mark as featured</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add Project</button>
+                </form>
+                <h3>My Projects</h3>
+                <div id="myProjectsList" class="items-list"></div>
+            </div>
+
+            <!-- Manage Skills Tab -->
+            <div id="manage-skills-tab" class="tab-content">
+                <h3>Add New Skill</h3>
+                <form id="skillForm" class="enhanced-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-code"></i> Skill Name</label>
+                            <input type="text" id="skillName" placeholder="JavaScript" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-chart-line"></i> Proficiency Level</label>
+                            <select id="skillLevel" required>
+                                <option value="">Select Level</option>
+                                <option value="1">⭐ Beginner</option>
+                                <option value="2">⭐⭐ Elementary</option>
+                                <option value="3">⭐⭐⭐ Intermediate</option>
+                                <option value="4">⭐⭐⭐⭐ Advanced</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Expert</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-folder"></i> Category</label>
+                            <input type="text" id="skillCategory" placeholder="Frontend, Backend, Tools, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-image"></i> Icon URL (optional)</label>
+                            <input type="url" id="skillIcon" placeholder="https://example.com/icon.png">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-info-circle"></i> Description</label>
+                        <textarea id="skillDescription" placeholder="Your experience and expertise with this skill..." rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add Skill</button>
+                </form>
+                <h3>My Skills</h3>
+                <div id="mySkillsList" class="items-list"></div>
+            </div>
+
+            <!-- Manage Blogs Tab -->
+            <div id="manage-blogs-tab" class="tab-content">
+                <h3>Create New Blog Post</h3>
+                <form id="blogForm" class="enhanced-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-heading"></i> Blog Title</label>
+                        <input type="text" id="blogTitle" placeholder="10 Tips for Better Code" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-image"></i> Featured Image URL</label>
+                        <input type="url" id="blogImage" placeholder="https://example.com/blog-cover.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-align-center"></i> Excerpt (Short Summary)</label>
+                        <textarea id="blogExcerpt" placeholder="A brief introduction to your blog post..." rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-paragraph"></i> Full Content</label>
+                        <textarea id="blogContent" placeholder="Write your blog post content here..." rows="10" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-tags"></i> Tags (comma-separated)</label>
+                            <input type="text" id="blogTags" placeholder="JavaScript, Web Development, Tutorial">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-folder"></i> Category</label>
+                            <select id="blogCategory">
+                                <option value="">Select Category</option>
+                                <option value="Tutorial">Tutorial</option>
+                                <option value="News">News</option>
+                                <option value="Opinion">Opinion</option>
+                                <option value="Case Study">Case Study</option>
+                                <option value="Tips & Tricks">Tips & Tricks</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Reading Time (minutes)</label>
+                        <input type="number" id="blogReadTime" placeholder="5" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="blogPublished">
+                            <span><i class="fas fa-check-circle"></i> Publish immediately</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Blog Post</button>
+                </form>
+                <h3>My Blog Posts</h3>
+                <div id="myBlogsList" class="items-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Browse My Recent</span>
+                <h2>Projects</h2>
+                <p>Check out some of my recent work and side projects</p>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="Web Development">Web Dev</button>
+                <button class="filter-btn" data-filter="Mobile App">Mobile</button>
+                <button class="filter-btn" data-filter="UI/UX Design">Design</button>
+            </div>
+            <div id="projectsGrid" class="projects-grid"></div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Explore My</span>
+                <h2>Skills & Expertise</h2>
+                <p>Technologies and tools I work with</p>
+            </div>
+            <div id="skillsContainer"></div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section blog-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Latest Articles</span>
+                <h2>Blog Posts</h2>
+                <p>Thoughts, tutorials, and insights on web development</p>
+            </div>
+            <div id="blogGrid" class="blog-grid"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Get In Touch</span>
+                <h2>Contact Me</h2>
+                <p>Feel free to reach out for collaborations or just a friendly hello</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p id="contactEmail">your.email@example.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h3>Phone</h3>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Location</h3>
+                        <p>San Francisco, CA</p>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>About</h3>
+                    <p>Building digital experiences one line of code at a time.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Follow Me</h3>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; 2025 Portfolio CMS. Built with ❤️ using Node.js & MongoDB</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
